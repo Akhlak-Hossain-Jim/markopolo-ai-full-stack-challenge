@@ -28,21 +28,13 @@ async function* generateEvents(): AsyncGenerator<StreamingPayload> {
 }
 
 export async function GET() {
-  console.log("[/api/stream] GET request received.");
   const stream = new ReadableStream({
     async start(controller) {
       const encoder = new TextEncoder();
       for await (const event of generateEvents()) {
-        try {
-          const data = `data: ${JSON.stringify(event)}\n\n`;
-          console.log(`[/api/stream] Enqueuing event: ${event.eventType}`);
-          controller.enqueue(encoder.encode(data));
-        } catch (error) {
-          console.error("[/api/stream] Error enqueuing event:", error);
-          controller.error(error);
-        }
+        const data = `data: ${JSON.stringify(event)}\n\n`;
+        controller.enqueue(encoder.encode(data));
       }
-      console.log("[/api/stream] All events generated, closing stream.");
       controller.close();
     },
   });

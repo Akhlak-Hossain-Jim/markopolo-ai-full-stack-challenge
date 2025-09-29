@@ -13,7 +13,7 @@ export function useChat(initialMessages: Message[] = []) {
 
   const sendMessage = useCallback(
     async (content: string) => {
-      // Add user message to the list
+      
       const userMessage: Message = {
         id: Date.now().toString(),
         role: 'user',
@@ -21,7 +21,7 @@ export function useChat(initialMessages: Message[] = []) {
       }
       setMessages((prev) => [...prev, userMessage])
 
-      // Add a placeholder for the assistant's response
+      
       const assistantMessageId = (Date.now() + 1).toString()
       const assistantPlaceholder: Message = {
         id: assistantMessageId,
@@ -32,7 +32,7 @@ export function useChat(initialMessages: Message[] = []) {
       setMessages((prev) => [...prev, assistantPlaceholder])
 
       try {
-        // Call the chat API
+        
         const response = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -43,17 +43,17 @@ export function useChat(initialMessages: Message[] = []) {
           throw new Error('Failed to send message')
         }
 
-        // Start streaming the assistant's response
+        
         startStreaming()
       } catch (err) {
         console.error(err)
-        // Handle error state, maybe update the assistant message with an error
+        
       }
     },
     [startStreaming],
   )
 
-  // Update the assistant message with streaming data
+  
   useEffect(() => {
     if (isStreaming || streamingData.length > 0) {
       setMessages((prev) => {

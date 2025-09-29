@@ -26,18 +26,15 @@ export function useStreaming() {
     };
 
     eventSource.onopen = () => {
-      console.log('EventSource connection opened.')
     }
 
-    // The stream from the server will close itself, which will trigger the `onerror` event.
-    // We can consider this the end of the stream.
+    
     const handleStreamEnd = () => {
       setIsLoading(false)
       eventSource.close()
     }
 
-    // A bit of a hack: if we don't receive a message for a few seconds after the last one,
-    // assume the stream is over.
+    
     let timeout: NodeJS.Timeout
     eventSource.addEventListener('message', () => {
       clearTimeout(timeout)
